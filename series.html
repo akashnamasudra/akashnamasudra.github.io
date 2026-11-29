@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sky | Off the Launchpad · Web Series</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Great+Vibes&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ===== NAVBAR ===== -->
+  <header class="navbar">
+    <a href="index.html" class="logo" aria-label="Sky home">
+      <!-- Infinity heart logo -->
+      <svg viewBox="0 0 240 120">
+        <!-- infinity line -->
+        <path d="M120 64 C140 34 214 34 214 64 C214 94 140 94 120 64 C100 34 26 34 26 64 C26 94 100 94 120 64"
+              fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+        <!-- heart in the middle -->
+        <path d="M120 62 C104 50 106 34 116 36 C119 37 120 40 120 42 C120 40 121 37 124 36 C134 34 136 50 120 62Z"
+              fill="none" stroke="#4cc9f0" stroke-width="3" stroke-linejoin="round"/>
+        <!-- your name: change "Sky" here if you want -->
+        <text class="logo-name" x="168" y="94" text-anchor="middle">Sky</text>
+      </svg>
+    </a>
+    <!-- ===== 3-line menu button (right side) ===== -->
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <!-- ===== the menu that opens when you click the 3 lines ===== -->
+    <nav class="side-menu" id="sideMenu">
+      <a href="index.html" class="menu-item active">
+        <span class="icon">🏠</span> Home
+      </a>
+      <a href="profile.html" class="menu-item">
+        <span class="icon">👤</span> My Profile
+      </a>
+      <a href="projects.html" class="menu-item">
+        <span class="icon">🚀</span> Projects
+      </a>
+    </nav>
+  </header>
+
+
+  <!-- ===== PAGE TITLE + SEARCH + GENRE BUTTONS ===== -->
+  <section class="page-head">
+    <h1>Off the Launchpad</h1>
+
+    <!-- the two parts of "What I Watch" -->
+    <div class="watch-tabs">
+      <a href="index.html">🎬 Movies</a>
+      <a href="series.html" class="active">📺 Web Series</a>
+    </div>
+
+    <p class="desc">The web series I've binged and keep coming back to.</p>
+
+    <div class="toolbar">
+      <div class="chips">
+        <button class="chip active" data-genre="all">All</button>
+        <button class="chip" data-genre="thriller">Thriller</button>
+        <button class="chip" data-genre="crime">Crime</button>
+        <button class="chip" data-genre="drama">Drama</button>
+        <button class="chip" data-genre="comedy">Comedy</button>
+        <button class="chip" data-genre="romance">Romance</button>
+        <button class="chip" data-genre="war">War</button>
+        <button class="chip" data-genre="fantasy">Fantasy</button>
+        <button class="chip" data-genre="scifi">Sci-Fi</button>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===== POSTER GRID =====
+       HOW TO ADD ONE:
+       1. Put the poster image in the "Series Image" folder.
+       2. Copy a whole <div class="pc"> ... </div> block and change:
+          - data-genre : must match one of the genre buttons above (thriller, crime, drama, comedy, romance, war, fantasy, scifi)
+          - data-title : the name shown in the popup
+          - data-meta and the <p> line : the genre name
+          - the <h3> name and the image file name in url('...')
+       The posters are grouped by genre below, but you can put a new one anywhere.
+  -->
+  <main class="grid" id="grid">
+
+      <!-- ===== Thriller ===== -->
+      <div class="pc" data-genre="thriller" data-title="Alice in Borderland · Season 1" data-meta="Thriller">
+        <div class="poster" style="background-image:url('Series Image/Alice in Borderland Season 1.jpg')"></div>
+        <h3>Alice in Borderland · Season 1</h3>
+        <p>Thriller</p>
+      </div>
+      <div class="pc" data-genre="thriller" data-title="Squid Game" data-meta="Thriller">
+        <div class="poster" style="background-image:url('Series Image/Squid game.jpg')"></div>
+        <h3>Squid Game</h3>
+        <p>Thriller</p>
+      </div>
+      <div class="pc" data-genre="thriller" data-title="The Family Man" data-meta="Thriller">
+        <div class="poster" style="background-image:url('New Series/The Family Man.jpg')"></div>
+        <h3>The Family Man</h3>
+        <p>Thriller</p>
+      </div>
+      <div class="pc" data-genre="thriller" data-title="Alice in Borderland · Season 2" data-meta="Thriller">
+        <div class="poster" style="background-image:url('Series Image/Alice in Borderland Season 2.jpg')"></div>
+        <h3>Alice in Borderland · Season 2</h3>
+        <p>Thriller</p>
+      </div>
+      <div class="pc" data-genre="thriller" data-title="Special Ops" data-meta="Thriller">
+        <div class="poster" style="background-image:url('Series Image/special ops.jpg')"></div>
+        <h3>Special Ops</h3>
+        <p>Thriller</p>
+      </div>
+      <div class="pc" data-genre="thriller" data-title="IC 814: The Kandahar Hijack" data-meta="Thriller">
+        <div class="poster" style="background-image:url('New Series/IC814.jpg')"></div>
+        <h3>IC 814: The Kandahar Hijack</h3>
+        <p>Thriller</p>
+      </div>
+      <div class="pc" data-genre="thriller" data-title="Alice in Borderland · Season 3" data-meta="Thriller">
+        <div class="poster" style="background-image:url('Series Image/Alice In Borderland Season 3.jpg')"></div>
+        <h3>Alice in Borderland · Season 3</h3>
+        <p>Thriller</p>
+      </div>
+      <div class="pc" data-genre="thriller" data-title="Bhay: The Gaurav Tiwari Mystery" data-meta="Thriller">
+        <div class="poster" style="background-image:url('New Series/Bhay.jpg')"></div>
+        <h3>Bhay: The Gaurav Tiwari Mystery</h3>
+        <p>Thriller</p>
+      </div>
+
+      <!-- ===== Crime ===== -->
+      <div class="pc" data-genre="crime" data-title="Scam 1992" data-meta="Crime">
+        <div class="poster" style="background-image:url('Series Image/Scam 1992.jpg')"></div>
+        <h3>Scam 1992</h3>
+        <p>Crime</p>
+      </div>
+      <div class="pc" data-genre="crime" data-title="Money Heist" data-meta="Crime">
+        <div class="poster" style="background-image:url('Series Image/the  Spanish crime drama series Money Heist.jpg')"></div>
+        <h3>Money Heist</h3>
+        <p>Crime</p>
+      </div>
+      <div class="pc" data-genre="crime" data-title="Peaky Blinders" data-meta="Crime">
+        <div class="poster" style="background-image:url('Series Image/Peaky Blinders.jpg')"></div>
+        <h3>Peaky Blinders</h3>
+        <p>Crime</p>
+      </div>
+      <div class="pc" data-genre="crime" data-title="Scam 2003" data-meta="Crime">
+        <div class="poster" style="background-image:url('Series Image/Scam 2003.jpg')"></div>
+        <h3>Scam 2003</h3>
+        <p>Crime</p>
+      </div>
+      <div class="pc" data-genre="crime" data-title="Mirzapur" data-meta="Crime">
+        <div class="poster" style="background-image:url('New Series/Mirzapur.jpg')"></div>
+        <h3>Mirzapur</h3>
+        <p>Crime</p>
+      </div>
+      <div class="pc" data-genre="crime" data-title="Farzi 2" data-meta="Crime">
+        <div class="poster" style="background-image:url('New Series/Farzi 2.jpg')"></div>
+        <h3>Farzi 2</h3>
+        <p>Crime</p>
+      </div>
+      <div class="pc" data-genre="crime" data-title="Criminal Justice" data-meta="Crime">
+        <div class="poster" style="background-image:url('New Series/Criminal Justice.jpg')"></div>
+        <h3>Criminal Justice</h3>
+        <p>Crime</p>
+      </div>
+      <div class="pc" data-genre="crime" data-title="Taskaree" data-meta="Crime">
+        <div class="poster" style="background-image:url('New Series/Taskaree.jpg')"></div>
+        <h3>Taskaree</h3>
+        <p>Crime</p>
+      </div>
+      <div class="pc" data-genre="crime" data-title="Matka King" data-meta="Crime">
+        <div class="poster" style="background-image:url('New Series/Matka King.jpg')"></div>
+        <h3>Matka King</h3>
+        <p>Crime</p>
+      </div>
+      <div class="pc" data-genre="crime" data-title="Raakh" data-meta="Crime">
+        <div class="poster" style="background-image:url('New Series/Raakh.jpg')"></div>
+        <h3>Raakh</h3>
+        <p>Crime</p>
+      </div>
+
+      <!-- ===== Drama ===== -->
+      <div class="pc" data-genre="drama" data-title="Aspirants" data-meta="Drama">
+        <div class="poster" style="background-image:url('Series Image/_ Aspirants.jpg')"></div>
+        <h3>Aspirants</h3>
+        <p>Drama</p>
+      </div>
+      <div class="pc" data-genre="drama" data-title="Kota Factory" data-meta="Drama">
+        <div class="poster" style="background-image:url('New Series/Kota Factory.jpg')"></div>
+        <h3>Kota Factory</h3>
+        <p>Drama</p>
+      </div>
+      <div class="pc" data-genre="drama" data-title="Rocket Boys" data-meta="Drama">
+        <div class="poster" style="background-image:url('New Series/Rocket Boys.jpg')"></div>
+        <h3>Rocket Boys</h3>
+        <p>Drama</p>
+      </div>
+      <div class="pc" data-genre="drama" data-title="The Railway Men" data-meta="Drama">
+        <div class="poster" style="background-image:url('New Series/The Railway Men.jpg')"></div>
+        <h3>The Railway Men</h3>
+        <p>Drama</p>
+      </div>
+      <div class="pc" data-genre="drama" data-title="Hello Bachhon" data-meta="Drama">
+        <div class="poster" style="background-image:url('New Series/Hello Bachoon.jpg')"></div>
+        <h3>Hello Bachhon</h3>
+        <p>Drama</p>
+      </div>
+      <div class="pc" data-genre="drama" data-title="Half CA" data-meta="Drama">
+        <div class="poster" style="background-image:url('New Series/Half CA.jpg')"></div>
+        <h3>Half CA</h3>
+        <p>Drama</p>
+      </div>
+
+      <!-- ===== Comedy ===== -->
+      <div class="pc" data-genre="comedy" data-title="Panchayat" data-meta="Comedy">
+        <div class="poster" style="background-image:url('Series Image/Panchayat.jpg')"></div>
+        <h3>Panchayat</h3>
+        <p>Comedy</p>
+      </div>
+      <div class="pc" data-genre="comedy" data-title="Gram Chikitsalay" data-meta="Comedy">
+        <div class="poster" style="background-image:url('New Series/Gram Chikitsalay.jpg')"></div>
+        <h3>Gram Chikitsalay</h3>
+        <p>Comedy</p>
+      </div>
+      <div class="pc" data-genre="comedy" data-title="Adarsh Baal Vidyalaya" data-meta="Comedy">
+        <div class="poster" style="background-image:url('New Series/Adarsh Baal Vidyalaya.jpg')"></div>
+        <h3>Adarsh Baal Vidyalaya</h3>
+        <p>Comedy</p>
+      </div>
+
+      <!-- ===== Romance ===== -->
+      <div class="pc" data-genre="romance" data-title="Mismatched · Season 3" data-meta="Romance">
+        <div class="poster" style="background-image:url('New Movies/Mismatched S3.jpg')"></div>
+        <h3>Mismatched · Season 3</h3>
+        <p>Romance</p>
+      </div>
+      <div class="pc" data-genre="romance" data-title="Musafir Cafe" data-meta="Romance">
+        <div class="poster" style="background-image:url('New Series/Musafir Cafe.jpg')"></div>
+        <h3>Musafir Cafe</h3>
+        <p>Romance</p>
+      </div>
+
+      <!-- ===== War ===== -->
+      <div class="pc" data-genre="war" data-title="Operation Safed Sagar" data-meta="War">
+        <div class="poster" style="background-image:url('New Series/Operation Safed Sagar.jpg')"></div>
+        <h3>Operation Safed Sagar</h3>
+        <p>War</p>
+      </div>
+      <div class="pc" data-genre="war" data-title="Jeet Ki Zid" data-meta="War">
+        <div class="poster" style="background-image:url('New Series/Jeet Ki Zid.jpg')"></div>
+        <h3>Jeet Ki Zid</h3>
+        <p>War</p>
+      </div>
+
+      <!-- ===== Fantasy ===== -->
+      <div class="pc" data-genre="fantasy" data-title="Game of Thrones" data-meta="Fantasy">
+        <div class="poster" style="background-image:url('Series Image/Game of Thrones Premieres %23U2013 A Fantasy TV Revolution Begins.jpg'); background-position:center bottom"></div>
+        <h3>Game of Thrones</h3>
+        <p>Fantasy</p>
+      </div>
+      <div class="pc" data-genre="fantasy" data-title="Wednesday" data-meta="Fantasy">
+        <div class="poster" style="background-image:url('Series Image/Wednesday.jpg')"></div>
+        <h3>Wednesday</h3>
+        <p>Fantasy</p>
+      </div>
+      <div class="pc" data-genre="fantasy" data-title="Locke &amp; Key" data-meta="Fantasy">
+        <div class="poster" style="background-image:url('Series Image/Lock and Key.jpg')"></div>
+        <h3>Locke &amp; Key</h3>
+        <p>Fantasy</p>
+      </div>
+      <div class="pc" data-genre="fantasy" data-title="Moon Knight" data-meta="Fantasy">
+        <div class="poster" style="background-image:url('New Series/Moon Knight Poster.jpg')"></div>
+        <h3>Moon Knight</h3>
+        <p>Fantasy</p>
+      </div>
+
+      <!-- ===== Sci-Fi ===== -->
+      <div class="pc" data-genre="scifi" data-title="Stranger Things" data-meta="Sci-Fi">
+        <div class="poster" style="background-image:url('Series Image/Stranger things.jpg')"></div>
+        <h3>Stranger Things</h3>
+        <p>Sci-Fi</p>
+      </div>
+
+  </main>
+  <!-- page numbers: made automatically by script.js (12 posters per page) -->
+  <nav class="pagination" id="pagination" aria-label="Pages"></nav>
+  <p class="empty" id="empty">Nothing here yet in this genre.</p>
+
+
+  <!-- ===== POPUP (filled in by script.js when you click a poster) ===== -->
+  <div class="modal" id="modal">
+    <div class="modal-box">
+      <div class="modal-banner" id="modalBanner">
+        <button class="modal-close" id="modalClose">✕</button>
+        <h3 id="modalTitle"></h3>
+      </div>
+      <div class="modal-body">
+        <div class="meta"><span class="match">My pick</span><span id="modalMeta"></span></div>
+        <p id="modalInfo"></p>
+      </div>
+    </div>
+  </div>
+
+
+  <footer class="footer">
+    <p>
+      <a href="index.html">Home</a>
+      <a href="profile.html">My Profile</a>
+      <a href="projects.html">Projects</a>
+    </p>
+    <p style="margin-top:12px">© <span id="year"></span> Sky</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

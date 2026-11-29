@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sky | Off the Launchpad · Movies</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Great+Vibes&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ===== NAVBAR ===== -->
+  <header class="navbar">
+    <a href="index.html" class="logo" aria-label="Sky home">
+      <!-- Infinity heart logo -->
+      <svg viewBox="0 0 240 120">
+        <!-- infinity line -->
+        <path d="M120 64 C140 34 214 34 214 64 C214 94 140 94 120 64 C100 34 26 34 26 64 C26 94 100 94 120 64"
+              fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+        <!-- heart in the middle -->
+        <path d="M120 62 C104 50 106 34 116 36 C119 37 120 40 120 42 C120 40 121 37 124 36 C134 34 136 50 120 62Z"
+              fill="none" stroke="#4cc9f0" stroke-width="3" stroke-linejoin="round"/>
+        <!-- your name: change "Sky" here if you want -->
+        <text class="logo-name" x="168" y="94" text-anchor="middle">Sky</text>
+      </svg>
+    </a>
+    <!-- ===== 3-line menu button (right side) ===== -->
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <!-- ===== the menu that opens when you click the 3 lines ===== -->
+    <nav class="side-menu" id="sideMenu">
+      <a href="index.html" class="menu-item active">
+        <span class="icon">🏠</span> Home
+      </a>
+      <a href="profile.html" class="menu-item">
+        <span class="icon">👤</span> My Profile
+      </a>
+      <a href="projects.html" class="menu-item">
+        <span class="icon">🚀</span> Projects
+      </a>
+    </nav>
+  </header>
+
+
+  <!-- ===== PAGE TITLE + SEARCH + GENRE BUTTONS ===== -->
+  <section class="page-head">
+    <h1>Off the Launchpad</h1>
+
+    <!-- the two parts of "What I Watch" -->
+    <div class="watch-tabs">
+      <a href="index.html" class="active">🎬 Movies</a>
+      <a href="series.html">📺 Web Series</a>
+    </div>
+
+    <p class="desc">The movies I love, rewatch and recommend.</p>
+
+    <div class="toolbar">
+      <div class="chips">
+        <button class="chip active" data-genre="all">All</button>
+        <button class="chip" data-genre="scifi">Sci-Fi</button>
+        <button class="chip" data-genre="action">Action</button>
+        <button class="chip" data-genre="thriller">Thriller</button>
+        <button class="chip" data-genre="war">War</button>
+        <button class="chip" data-genre="drama">Drama</button>
+        <button class="chip" data-genre="comedy">Comedy</button>
+        <button class="chip" data-genre="horror">Horror</button>
+        <button class="chip" data-genre="romance">Romance</button>
+        <button class="chip" data-genre="fantasy">Fantasy</button>
+        <button class="chip" data-genre="adventure">Adventure</button>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===== POSTER GRID =====
+       HOW TO ADD ONE:
+       1. Put the poster image in the "Movie Image" folder.
+       2. Copy a whole <div class="pc"> ... </div> block and change:
+          - data-genre : must match one of the genre buttons above (scifi, action, thriller, war, drama, comedy, horror, romance, fantasy, adventure)
+          - data-title : the name shown in the popup
+          - data-meta and the <p> line : the genre name
+          - the <h3> name and the image file name in url('...')
+       The posters are grouped by genre below, but you can put a new one anywhere.
+       The order here = the order on the website (12 per page).
+       If a file name has a ' in it, write it as %27 in url('...')  e.g.  I%27m game.jpg
+  -->
+  <main class="grid" id="grid">
+
+      <!-- ===== Sci-Fi ===== -->
+      <div class="pc" data-genre="scifi" data-title="Interstellar" data-meta="Sci-Fi">
+        <div class="poster" style="background-image:url('Movie Image/Intersteller.jpg')"></div>
+        <h3>Interstellar</h3>
+        <p>Sci-Fi</p>
+      </div>
+      <div class="pc" data-genre="scifi" data-title="Inception" data-meta="Sci-Fi">
+        <div class="poster" style="background-image:url('Movie Image/Inception.jpg'); background-position:center bottom"></div>
+        <h3>Inception</h3>
+        <p>Sci-Fi</p>
+      </div>
+      <div class="pc" data-genre="scifi" data-title="Dune" data-meta="Sci-Fi">
+        <div class="poster" style="background-image:url('Movie Image/Dune.jpg')"></div>
+        <h3>Dune</h3>
+        <p>Sci-Fi</p>
+      </div>
+      <div class="pc" data-genre="scifi" data-title="Project Hail Mary" data-meta="Sci-Fi">
+        <div class="poster" style="background-image:url('Movie Image/project hail mary.jpg')"></div>
+        <h3>Project Hail Mary</h3>
+        <p>Sci-Fi</p>
+      </div>
+      <div class="pc" data-genre="scifi" data-title="Avatar" data-meta="Sci-Fi">
+        <div class="poster" style="background-image:url('Movie Image/Avatar.jpg')"></div>
+        <h3>Avatar</h3>
+        <p>Sci-Fi</p>
+      </div>
+      <div class="pc" data-genre="scifi" data-title="Blade Runner 2049" data-meta="Sci-Fi">
+        <div class="poster" style="background-image:url('Movie Image/Blade Runner 1.jpg')"></div>
+        <h3>Blade Runner 2049</h3>
+        <p>Sci-Fi</p>
+      </div>
+      <div class="pc" data-genre="scifi" data-title="Dune: Part Two" data-meta="Sci-Fi">
+        <div class="poster" style="background-image:url('Movie Image/DUNE Part 2.jpg')"></div>
+        <h3>Dune: Part Two</h3>
+        <p>Sci-Fi</p>
+      </div>
+      <div class="pc" data-genre="scifi" data-title="Gravity" data-meta="Sci-Fi">
+        <div class="poster" style="background-image:url('Movie Image/Gravity.jpg')"></div>
+        <h3>Gravity</h3>
+        <p>Sci-Fi</p>
+      </div>
+      <div class="pc" data-genre="scifi" data-title="Avatar: The Way of Water" data-meta="Sci-Fi">
+        <div class="poster" style="background-image:url('Movie Image/Avatar  The Way of Water.jpg'); background-position:center bottom"></div>
+        <h3>Avatar: The Way of Water</h3>
+        <p>Sci-Fi</p>
+      </div>
+      <div class="pc" data-genre="scifi" data-title="Passengers" data-meta="Sci-Fi">
+        <div class="poster" style="background-image:url('Movie Image/Passenger.jpg')"></div>
+        <h3>Passengers</h3>
+        <p>Sci-Fi</p>
+      </div>
+      <div class="pc" data-genre="scifi" data-title="The Adam Project" data-meta="Sci-Fi">
+        <div class="poster" style="background-image:url('Movie Image/Adam Project.jpg')"></div>
+        <h3>The Adam Project</h3>
+        <p>Sci-Fi</p>
+      </div>
+      <div class="pc" data-genre="scifi" data-title="2067" data-meta="Sci-Fi">
+        <div class="poster" style="background-image:url('Movie Image/2067.jpg')"></div>
+        <h3>2067</h3>
+        <p>Sci-Fi</p>
+      </div>
+      <div class="pc" data-genre="scifi" data-title="Avatar: Fire and Ash" data-meta="Sci-Fi">
+        <div class="poster" style="background-image:url('Movie Image/Avatar_ Fire And Ash.jpg')"></div>
+        <h3>Avatar: Fire and Ash</h3>
+        <p>Sci-Fi</p>
+      </div>
+      <div class="pc" data-genre="scifi" data-title="Krrish 3" data-meta="Sci-Fi">
+        <div class="poster" style="background-image:url('Movie Image/Krissh 3.jpg')"></div>
+        <h3>Krrish 3</h3>
+        <p>Sci-Fi</p>
+      </div>
+      <div class="pc" data-genre="scifi" data-title="The Great Flood" data-meta="Sci-Fi">
+        <div class="poster" style="background-image:url('New Movies/The great flood.jpg')"></div>
+        <h3>The Great Flood</h3>
+        <p>Sci-Fi</p>
+      </div>
+
+      <!-- ===== Action ===== -->
+      <div class="pc" data-genre="action" data-title="John Wick: Chapters 1–4" data-meta="Action">
+        <div class="poster" style="background-image:url('Movie Image/Johnwick all 4 chapters.jpg')"></div>
+        <h3>John Wick: Chapters 1–4</h3>
+        <p>Action</p>
+      </div>
+      <div class="pc" data-genre="action" data-title="Extraction" data-meta="Action">
+        <div class="poster" style="background-image:url('Movie Image/Extraction.jpg')"></div>
+        <h3>Extraction</h3>
+        <p>Action</p>
+      </div>
+      <div class="pc" data-genre="action" data-title="Dhurandhar" data-meta="Action">
+        <div class="poster" style="background-image:url('Movie Image/Dhurandhar 1.jpg')"></div>
+        <h3>Dhurandhar</h3>
+        <p>Action</p>
+      </div>
+      <div class="pc" data-genre="action" data-title="Deadpool" data-meta="Action">
+        <div class="poster" style="background-image:url('Movie Image/DAREDEVIL ___ DEADPOOL.jpg')"></div>
+        <h3>Deadpool</h3>
+        <p>Action</p>
+      </div>
+      <div class="pc" data-genre="action" data-title="Mission: Impossible – Dead Reckoning" data-meta="Action">
+        <div class="poster" style="background-image:url('Movie Image/Mission Impossible_Dead Reckoning.jpg')"></div>
+        <h3>Mission: Impossible – Dead Reckoning</h3>
+        <p>Action</p>
+      </div>
+      <div class="pc" data-genre="action" data-title="Bang Bang!" data-meta="Action">
+        <div class="poster" style="background-image:url('Movie Image/Bang Bang.jpg')"></div>
+        <h3>Bang Bang!</h3>
+        <p>Action</p>
+      </div>
+      <div class="pc" data-genre="action" data-title="Ballerina" data-meta="Action">
+        <div class="poster" style="background-image:url('Movie Image/Ballerina.jpg')"></div>
+        <h3>Ballerina</h3>
+        <p>Action</p>
+      </div>
+      <div class="pc" data-genre="action" data-title="Extraction 2" data-meta="Action">
+        <div class="poster" style="background-image:url('Movie Image/Extraction 2.jpg')"></div>
+        <h3>Extraction 2</h3>
+        <p>Action</p>
+      </div>
+      <div class="pc" data-genre="action" data-title="Raees" data-meta="Action">
+        <div class="poster" style="background-image:url('Movie Image/Raees.jpg')"></div>
+        <h3>Raees</h3>
+        <p>Action</p>
+      </div>
+      <div class="pc" data-genre="action" data-title="Dhurandhar: The Revenge" data-meta="Action">
+        <div class="poster" style="background-image:url('Movie Image/Dhurandhar.jpg')"></div>
+        <h3>Dhurandhar: The Revenge</h3>
+        <p>Action</p>
+      </div>
+      <div class="pc" data-genre="action" data-title="I&#x27;m Game" data-meta="Action">
+        <div class="poster" style="background-image:url('Movie Image/I%27m game.jpg')"></div>
+        <h3>I&#x27;m Game</h3>
+        <p>Action</p>
+      </div>
+      <div class="pc" data-genre="action" data-title="Deadpool &amp; Wolverine" data-meta="Action">
+        <div class="poster" style="background-image:url('Movie Image/Deadpool wolverine.jpg')"></div>
+        <h3>Deadpool &amp; Wolverine</h3>
+        <p>Action</p>
+      </div>
+      <div class="pc" data-genre="action" data-title="Animal" data-meta="Action">
+        <div class="poster" style="background-image:url('New Movies/Animal.jpg')"></div>
+        <h3>Animal</h3>
+        <p>Action</p>
+      </div>
+      <div class="pc" data-genre="action" data-title="Pathaan" data-meta="Action">
+        <div class="poster" style="background-image:url('New Movies/Pathaan.jpg')"></div>
+        <h3>Pathaan</h3>
+        <p>Action</p>
+      </div>
+      <div class="pc" data-genre="action" data-title="The Dark Knight" data-meta="Action">
+        <div class="poster" style="background-image:url('New Movies/The Dark Knight.jpg')"></div>
+        <h3>The Dark Knight</h3>
+        <p>Action</p>
+      </div>
+      <div class="pc" data-genre="action" data-title="RRR" data-meta="Action">
+        <div class="poster" style="background-image:url('New Movies/RRR.jpg')"></div>
+        <h3>RRR</h3>
+        <p>Action</p>
+      </div>
+      <div class="pc" data-genre="action" data-title="Spider-Man: No Way Home" data-meta="Action">
+        <div class="poster" style="background-image:url('New Movies/Spider Man No way home.jpg')"></div>
+        <h3>Spider-Man: No Way Home</h3>
+        <p>Action</p>
+      </div>
+      <div class="pc" data-genre="action" data-title="Jailer 2" data-meta="Action">
+        <div class="poster" style="background-image:url('New Movies/Jailer 2.jpg')"></div>
+        <h3>Jailer 2</h3>
+        <p>Action</p>
+      </div>
+      <div class="pc" data-genre="action" data-title="Thor: Ragnarok" data-meta="Action">
+        <div class="poster" style="background-image:url('New Movies/Thor Ragnarok.jpg')"></div>
+        <h3>Thor: Ragnarok</h3>
+        <p>Action</p>
+      </div>
+      <div class="pc" data-genre="action" data-title="Peddi" data-meta="Action">
+        <div class="poster" style="background-image:url('New Movies/Peddi.jpg')"></div>
+        <h3>Peddi</h3>
+        <p>Action</p>
+      </div>
+      <div class="pc" data-genre="action" data-title="Interceptor" data-meta="Action">
+        <div class="poster" style="background-image:url('New Movies/Interceptor.jpg')"></div>
+        <h3>Interceptor</h3>
+        <p>Action</p>
+      </div>
+      <div class="pc" data-genre="action" data-title="Shang-Chi" data-meta="Action">
+        <div class="poster" style="background-image:url('New Movies/Shang-Chi.jpg')"></div>
+        <h3>Shang-Chi</h3>
+        <p>Action</p>
+      </div>
+      <div class="pc" data-genre="action" data-title="Lenin" data-meta="Action">
+        <div class="poster" style="background-image:url('New Movies/Lenin.jpg')"></div>
+        <h3>Lenin</h3>
+        <p>Action</p>
+      </div>
+      <div class="pc" data-genre="action" data-title="Ghosted" data-meta="Action">
+        <div class="poster" style="background-image:url('New Movies/Ghosted.jpg')"></div>
+        <h3>Ghosted</h3>
+        <p>Action</p>
+      </div>
+
+      <!-- ===== Thriller ===== -->
+      <div class="pc" data-genre="thriller" data-title="Drishyam: The Conclusion" data-meta="Thriller">
+        <div class="poster" style="background-image:url('New Movies/Drishyam The Conclusion.jpg')"></div>
+        <h3>Drishyam: The Conclusion</h3>
+        <p>Thriller</p>
+      </div>
+      <div class="pc" data-genre="thriller" data-title="Kaabil" data-meta="Thriller">
+        <div class="poster" style="background-image:url('New Movies/Kaabil.jpg')"></div>
+        <h3>Kaabil</h3>
+        <p>Thriller</p>
+      </div>
+      <div class="pc" data-genre="thriller" data-title="Raid 2" data-meta="Thriller">
+        <div class="poster" style="background-image:url('New Movies/Raid 2.jpg')"></div>
+        <h3>Raid 2</h3>
+        <p>Thriller</p>
+      </div>
+      <div class="pc" data-genre="thriller" data-title="Mission Majnu" data-meta="Thriller">
+        <div class="poster" style="background-image:url('New Movies/Mission majnu.jpg')"></div>
+        <h3>Mission Majnu</h3>
+        <p>Thriller</p>
+      </div>
+      <div class="pc" data-genre="thriller" data-title="Vikrant Rona" data-meta="Thriller">
+        <div class="poster" style="background-image:url('New Movies/Vikrant rona.jpg')"></div>
+        <h3>Vikrant Rona</h3>
+        <p>Thriller</p>
+      </div>
+      <div class="pc" data-genre="thriller" data-title="Malang" data-meta="Thriller">
+        <div class="poster" style="background-image:url('New Movies/Malang - Unless The Madness.jpg')"></div>
+        <h3>Malang</h3>
+        <p>Thriller</p>
+      </div>
+
+      <!-- ===== War ===== -->
+      <div class="pc" data-genre="war" data-title="Uri: The Surgical Strike" data-meta="War">
+        <div class="poster" style="background-image:url('New Movies/URI.jpg')"></div>
+        <h3>Uri: The Surgical Strike</h3>
+        <p>War</p>
+      </div>
+      <div class="pc" data-genre="war" data-title="Amaran" data-meta="War">
+        <div class="poster" style="background-image:url('New Movies/Amaran.jpg')"></div>
+        <h3>Amaran</h3>
+        <p>War</p>
+      </div>
+      <div class="pc" data-genre="war" data-title="Ikkis" data-meta="War">
+        <div class="poster" style="background-image:url('New Movies/Ikkis.jpg')"></div>
+        <h3>Ikkis</h3>
+        <p>War</p>
+      </div>
+      <div class="pc" data-genre="war" data-title="Bhuj" data-meta="War">
+        <div class="poster" style="background-image:url('New Movies/Bhuj.jpg')"></div>
+        <h3>Bhuj</h3>
+        <p>War</p>
+      </div>
+      <div class="pc" data-genre="war" data-title="Pippa" data-meta="War">
+        <div class="poster" style="background-image:url('New Movies/Pippa.jpg')"></div>
+        <h3>Pippa</h3>
+        <p>War</p>
+      </div>
+
+      <!-- ===== Drama ===== -->
+      <div class="pc" data-genre="drama" data-title="Oppenheimer" data-meta="Drama">
+        <div class="poster" style="background-image:url('Movie Image/Openheimer.jpg')"></div>
+        <h3>Oppenheimer</h3>
+        <p>Drama</p>
+      </div>
+      <div class="pc" data-genre="drama" data-title="Dangal" data-meta="Drama">
+        <div class="poster" style="background-image:url('Movie Image/Dangal.jpg')"></div>
+        <h3>Dangal</h3>
+        <p>Drama</p>
+      </div>
+      <div class="pc" data-genre="drama" data-title="M.S. Dhoni: The Untold Story" data-meta="Drama">
+        <div class="poster" style="background-image:url('Movie Image/Ms Dhoni.jpg')"></div>
+        <h3>M.S. Dhoni: The Untold Story</h3>
+        <p>Drama</p>
+      </div>
+      <div class="pc" data-genre="drama" data-title="Chak De! India" data-meta="Drama">
+        <div class="poster" style="background-image:url('Movie Image/Chak De India.jpg')"></div>
+        <h3>Chak De! India</h3>
+        <p>Drama</p>
+      </div>
+      <div class="pc" data-genre="drama" data-title="Lagaan" data-meta="Drama">
+        <div class="poster" style="background-image:url('Movie Image/%27%27 Bollywood %27%27 Movies  LAGAAN.jpg')"></div>
+        <h3>Lagaan</h3>
+        <p>Drama</p>
+      </div>
+      <div class="pc" data-genre="drama" data-title="Swades" data-meta="Drama">
+        <div class="poster" style="background-image:url('Movie Image/Swades.jpg')"></div>
+        <h3>Swades</h3>
+        <p>Drama</p>
+      </div>
+      <div class="pc" data-genre="drama" data-title="Mission Mangal" data-meta="Drama">
+        <div class="poster" style="background-image:url('Movie Image/Mission Mangal.jpg')"></div>
+        <h3>Mission Mangal</h3>
+        <p>Drama</p>
+      </div>
+      <div class="pc" data-genre="drama" data-title="Bajrangi Bhaijaan" data-meta="Drama">
+        <div class="poster" style="background-image:url('Movie Image/Bajrangi Bhaijaan.jpg')"></div>
+        <h3>Bajrangi Bhaijaan</h3>
+        <p>Drama</p>
+      </div>
+      <div class="pc" data-genre="drama" data-title="Padmaavat" data-meta="Drama">
+        <div class="poster" style="background-image:url('Movie Image/Padmaavat.jpg')"></div>
+        <h3>Padmaavat</h3>
+        <p>Drama</p>
+      </div>
+      <div class="pc" data-genre="drama" data-title="Dunki" data-meta="Drama">
+        <div class="poster" style="background-image:url('Movie Image/Dunki.jpg')"></div>
+        <h3>Dunki</h3>
+        <p>Drama</p>
+      </div>
+      <div class="pc" data-genre="drama" data-title="F1" data-meta="Drama">
+        <div class="poster" style="background-image:url('Movie Image/F1.jpg')"></div>
+        <h3>F1</h3>
+        <p>Drama</p>
+      </div>
+      <div class="pc" data-genre="drama" data-title="12th Fail" data-meta="Drama">
+        <div class="poster" style="background-image:url('New Movies/12th Fail.jpg')"></div>
+        <h3>12th Fail</h3>
+        <p>Drama</p>
+      </div>
+      <div class="pc" data-genre="drama" data-title="Super 30" data-meta="Drama">
+        <div class="poster" style="background-image:url('New Movies/Super 30.jpg')"></div>
+        <h3>Super 30</h3>
+        <p>Drama</p>
+      </div>
+      <div class="pc" data-genre="drama" data-title="Gangubai Kathiawadi" data-meta="Drama">
+        <div class="poster" style="background-image:url('New Movies/Gangubai.jpg')"></div>
+        <h3>Gangubai Kathiawadi</h3>
+        <p>Drama</p>
+      </div>
+      <div class="pc" data-genre="drama" data-title="Maidaan" data-meta="Drama">
+        <div class="poster" style="background-image:url('New Movies/Maidaan.jpg')"></div>
+        <h3>Maidaan</h3>
+        <p>Drama</p>
+      </div>
+      <div class="pc" data-genre="drama" data-title="Bajirao Mastani" data-meta="Drama">
+        <div class="poster" style="background-image:url('New Movies/Bajirao Mastani.jpg')"></div>
+        <h3>Bajirao Mastani</h3>
+        <p>Drama</p>
+      </div>
+      <div class="pc" data-genre="drama" data-title="G.D.N" data-meta="Drama">
+        <div class="poster" style="background-image:url('New Movies/GDN.jpg')"></div>
+        <h3>G.D.N</h3>
+        <p>Drama</p>
+      </div>
+      <div class="pc" data-genre="drama" data-title="3BHK" data-meta="Drama">
+        <div class="poster" style="background-image:url('New Movies/3bhk.jpg')"></div>
+        <h3>3BHK</h3>
+        <p>Drama</p>
+      </div>
+      <div class="pc" data-genre="drama" data-title="Governor: The Silent Saviour" data-meta="Drama">
+        <div class="poster" style="background-image:url('New Series/Governor.jpg')"></div>
+        <h3>Governor: The Silent Saviour</h3>
+        <p>Drama</p>
+      </div>
+      <div class="pc" data-genre="drama" data-title="Vishwanath &amp; Sons" data-meta="Drama">
+        <div class="poster" style="background-image:url('New Movies/Vishwanath &amp; Sons.jpg')"></div>
+        <h3>Vishwanath &amp; Sons</h3>
+        <p>Drama</p>
+      </div>
+
+      <!-- ===== Comedy ===== -->
+      <div class="pc" data-genre="comedy" data-title="3 Idiots" data-meta="Comedy">
+        <div class="poster" style="background-image:url('Movie Image/3 Idiots.jpg')"></div>
+        <h3>3 Idiots</h3>
+        <p>Comedy</p>
+      </div>
+      <div class="pc" data-genre="comedy" data-title="PK" data-meta="Comedy">
+        <div class="poster" style="background-image:url('Movie Image/PK.jpg')"></div>
+        <h3>PK</h3>
+        <p>Comedy</p>
+      </div>
+      <div class="pc" data-genre="comedy" data-title="Munna Bhai M.B.B.S." data-meta="Comedy">
+        <div class="poster" style="background-image:url('Movie Image/Munna Bhai MBBS.jpg')"></div>
+        <h3>Munna Bhai M.B.B.S.</h3>
+        <p>Comedy</p>
+      </div>
+      <div class="pc" data-genre="comedy" data-title="Hera Pheri" data-meta="Comedy">
+        <div class="poster" style="background-image:url('Movie Image/Hera Pheri.jpg')"></div>
+        <h3>Hera Pheri</h3>
+        <p>Comedy</p>
+      </div>
+      <div class="pc" data-genre="comedy" data-title="Chhichhore" data-meta="Comedy">
+        <div class="poster" style="background-image:url('Movie Image/Chhichhore.jpg')"></div>
+        <h3>Chhichhore</h3>
+        <p>Comedy</p>
+      </div>
+      <div class="pc" data-genre="comedy" data-title="Jolly LLB 2" data-meta="Comedy">
+        <div class="poster" style="background-image:url('Movie Image/Jolly LLB 2.jpg')"></div>
+        <h3>Jolly LLB 2</h3>
+        <p>Comedy</p>
+      </div>
+      <div class="pc" data-genre="comedy" data-title="OMG 2" data-meta="Comedy">
+        <div class="poster" style="background-image:url('Movie Image/OMG.jpg')"></div>
+        <h3>OMG 2</h3>
+        <p>Comedy</p>
+      </div>
+      <div class="pc" data-genre="comedy" data-title="Dasvi" data-meta="Comedy">
+        <div class="poster" style="background-image:url('Movie Image/Dasvi.jpg')"></div>
+        <h3>Dasvi</h3>
+        <p>Comedy</p>
+      </div>
+      <div class="pc" data-genre="comedy" data-title="Khatta Meetha" data-meta="Comedy">
+        <div class="poster" style="background-image:url('Movie Image/Khatta Meetha.jpg')"></div>
+        <h3>Khatta Meetha</h3>
+        <p>Comedy</p>
+      </div>
+      <div class="pc" data-genre="comedy" data-title="Jolly LLB 3" data-meta="Comedy">
+        <div class="poster" style="background-image:url('New Movies/Jolly LLB 3.jpg')"></div>
+        <h3>Jolly LLB 3</h3>
+        <p>Comedy</p>
+      </div>
+      <div class="pc" data-genre="comedy" data-title="Dragon" data-meta="Comedy">
+        <div class="poster" style="background-image:url('New Movies/Dragon.jpg')"></div>
+        <h3>Dragon</h3>
+        <p>Comedy</p>
+      </div>
+
+      <!-- ===== Horror ===== -->
+      <div class="pc" data-genre="horror" data-title="Stree 2" data-meta="Horror">
+        <div class="poster" style="background-image:url('Movie Image/stree 2.jpg')"></div>
+        <h3>Stree 2</h3>
+        <p>Horror</p>
+      </div>
+      <div class="pc" data-genre="horror" data-title="A Quiet Place" data-meta="Horror">
+        <div class="poster" style="background-image:url('Movie Image/A Quiet Place.jpg')"></div>
+        <h3>A Quiet Place</h3>
+        <p>Horror</p>
+      </div>
+      <div class="pc" data-genre="horror" data-title="Bhool Bhulaiyaa 3" data-meta="Horror">
+        <div class="poster" style="background-image:url('Movie Image/Bhool Bhulaiya 3.jpg')"></div>
+        <h3>Bhool Bhulaiyaa 3</h3>
+        <p>Horror</p>
+      </div>
+      <div class="pc" data-genre="horror" data-title="Munjya" data-meta="Horror">
+        <div class="poster" style="background-image:url('Movie Image/Munjya.jpg')"></div>
+        <h3>Munjya</h3>
+        <p>Horror</p>
+      </div>
+      <div class="pc" data-genre="horror" data-title="M3GAN" data-meta="Horror">
+        <div class="poster" style="background-image:url('Movie Image/MEGAN.jpg')"></div>
+        <h3>M3GAN</h3>
+        <p>Horror</p>
+      </div>
+      <div class="pc" data-genre="horror" data-title="Train to Busan" data-meta="Horror">
+        <div class="poster" style="background-image:url('New Movies/train to busan.jpg')"></div>
+        <h3>Train to Busan</h3>
+        <p>Horror</p>
+      </div>
+
+      <!-- ===== Romance ===== -->
+      <div class="pc" data-genre="romance" data-title="Jab Tak Hai Jaan" data-meta="Romance">
+        <div class="poster" style="background-image:url('Movie Image/Jab tak hai Jaan.jpg')"></div>
+        <h3>Jab Tak Hai Jaan</h3>
+        <p>Romance</p>
+      </div>
+      <div class="pc" data-genre="romance" data-title="Titanic" data-meta="Romance">
+        <div class="poster" style="background-image:url('New Movies/Titanic Movie.jpg')"></div>
+        <h3>Titanic</h3>
+        <p>Romance</p>
+      </div>
+      <div class="pc" data-genre="romance" data-title="Sita Ramam" data-meta="Romance">
+        <div class="poster" style="background-image:url('New Movies/Sita Ramam.jpg')"></div>
+        <h3>Sita Ramam</h3>
+        <p>Romance</p>
+      </div>
+      <div class="pc" data-genre="romance" data-title="Veer-Zaara" data-meta="Romance">
+        <div class="poster" style="background-image:url('New Movies/Veer Zaara.jpg')"></div>
+        <h3>Veer-Zaara</h3>
+        <p>Romance</p>
+      </div>
+      <div class="pc" data-genre="romance" data-title="Hridayam" data-meta="Romance">
+        <div class="poster" style="background-image:url('New Movies/_HRIDAYAM_.jpg')"></div>
+        <h3>Hridayam</h3>
+        <p>Romance</p>
+      </div>
+      <div class="pc" data-genre="romance" data-title="Kabir Singh" data-meta="Romance">
+        <div class="poster" style="background-image:url('New Movies/Kabir Sing.jpg')"></div>
+        <h3>Kabir Singh</h3>
+        <p>Romance</p>
+      </div>
+      <div class="pc" data-genre="romance" data-title="Premalu" data-meta="Romance">
+        <div class="poster" style="background-image:url('New Movies/Premalu.jpg')"></div>
+        <h3>Premalu</h3>
+        <p>Romance</p>
+      </div>
+      <div class="pc" data-genre="romance" data-title="Hi Nanna" data-meta="Romance">
+        <div class="poster" style="background-image:url('New Movies/Hi Nanna.jpg')"></div>
+        <h3>Hi Nanna</h3>
+        <p>Romance</p>
+      </div>
+      <div class="pc" data-genre="romance" data-title="Kalank" data-meta="Romance">
+        <div class="poster" style="background-image:url('New Movies/Kalank.jpg')"></div>
+        <h3>Kalank</h3>
+        <p>Romance</p>
+      </div>
+      <div class="pc" data-genre="romance" data-title="Kushi" data-meta="Romance">
+        <div class="poster" style="background-image:url('New Movies/Kushi.jpg')"></div>
+        <h3>Kushi</h3>
+        <p>Romance</p>
+      </div>
+      <div class="pc" data-genre="romance" data-title="Teri Baaton Mein Aisa Uljha Jiya" data-meta="Romance">
+        <div class="poster" style="background-image:url('New Movies/Teri Baaton Mein Aisa Uljha Jiya.jpg')"></div>
+        <h3>Teri Baaton Mein Aisa Uljha Jiya</h3>
+        <p>Romance</p>
+      </div>
+      <div class="pc" data-genre="romance" data-title="Radhe Shyam" data-meta="Romance">
+        <div class="poster" style="background-image:url('New Movies/Radhe Shyam.jpg')"></div>
+        <h3>Radhe Shyam</h3>
+        <p>Romance</p>
+      </div>
+      <div class="pc" data-genre="romance" data-title="Hey Sinamika" data-meta="Romance">
+        <div class="poster" style="background-image:url('New Movies/Hey! Sinamika.jpg')"></div>
+        <h3>Hey Sinamika</h3>
+        <p>Romance</p>
+      </div>
+      <div class="pc" data-genre="romance" data-title="Tere Ishk Mein" data-meta="Romance">
+        <div class="poster" style="background-image:url('New Movies/Tere Ishk Mein.jpg')"></div>
+        <h3>Tere Ishk Mein</h3>
+        <p>Romance</p>
+      </div>
+      <div class="pc" data-genre="romance" data-title="Telusu Kada" data-meta="Romance">
+        <div class="poster" style="background-image:url('New Movies/Telsu Kada.jpg')"></div>
+        <h3>Telusu Kada</h3>
+        <p>Romance</p>
+      </div>
+      <div class="pc" data-genre="romance" data-title="Zero" data-meta="Romance">
+        <div class="poster" style="background-image:url('New Movies/Zero.jpg')"></div>
+        <h3>Zero</h3>
+        <p>Romance</p>
+      </div>
+      <div class="pc" data-genre="romance" data-title="With Love" data-meta="Romance">
+        <div class="poster" style="background-image:url('New Movies/With Love.jpg')"></div>
+        <h3>With Love</h3>
+        <p>Romance</p>
+      </div>
+
+      <!-- ===== Fantasy ===== -->
+      <div class="pc" data-genre="fantasy" data-title="Ramayana" data-meta="Fantasy">
+        <div class="poster" style="background-image:url('New Movies/Ramayana.jpg')"></div>
+        <h3>Ramayana</h3>
+        <p>Fantasy</p>
+      </div>
+      <div class="pc" data-genre="fantasy" data-title="Vvan: Force of the Forest" data-meta="Fantasy">
+        <div class="poster" style="background-image:url('New Movies/The Vvaan.jpg')"></div>
+        <h3>Vvan: Force of the Forest</h3>
+        <p>Fantasy</p>
+      </div>
+
+      <!-- ===== Adventure ===== -->
+      <div class="pc" data-genre="adventure" data-title="Jungle Cruise" data-meta="Adventure">
+        <div class="poster" style="background-image:url('Movie Image/Jungle Cruise.jpg')"></div>
+        <h3>Jungle Cruise</h3>
+        <p>Adventure</p>
+      </div>
+      <div class="pc" data-genre="adventure" data-title="Life of Pi" data-meta="Adventure">
+        <div class="poster" style="background-image:url('New Movies/Life of Pi.jpg')"></div>
+        <h3>Life of Pi</h3>
+        <p>Adventure</p>
+      </div>
+      <div class="pc" data-genre="adventure" data-title="Jumanji: Welcome to the Jungle" data-meta="Adventure">
+        <div class="poster" style="background-image:url('New Movies/Jumanji.jpg')"></div>
+        <h3>Jumanji: Welcome to the Jungle</h3>
+        <p>Adventure</p>
+      </div>
+      <div class="pc" data-genre="adventure" data-title="Journey to the Center of the Earth" data-meta="Adventure">
+        <div class="poster" style="background-image:url('New Movies/Journey to the center of the Earth.jpg')"></div>
+        <h3>Journey to the Center of the Earth</h3>
+        <p>Adventure</p>
+      </div>
+      <div class="pc" data-genre="adventure" data-title="Amazon Obhijaan" data-meta="Adventure">
+        <div class="poster" style="background-image:url('New Movies/Amazon Abhijan.jpg')"></div>
+        <h3>Amazon Obhijaan</h3>
+        <p>Adventure</p>
+      </div>
+
+  </main>
+  <!-- page numbers: made automatically by script.js (12 posters per page) -->
+  <nav class="pagination" id="pagination" aria-label="Pages"></nav>
+  <p class="empty" id="empty">Nothing here yet in this genre.</p>
+
+
+  <!-- ===== POPUP (filled in by script.js when you click a poster) ===== -->
+  <div class="modal" id="modal">
+    <div class="modal-box">
+      <div class="modal-banner" id="modalBanner">
+        <button class="modal-close" id="modalClose">✕</button>
+        <h3 id="modalTitle"></h3>
+      </div>
+      <div class="modal-body">
+        <div class="meta"><span class="match">My pick</span><span id="modalMeta"></span></div>
+        <p id="modalInfo"></p>
+      </div>
+    </div>
+  </div>
+
+
+  <footer class="footer">
+    <p>
+      <a href="index.html">Home</a>
+      <a href="profile.html">My Profile</a>
+      <a href="projects.html">Projects</a>
+    </p>
+    <p style="margin-top:12px">© <span id="year"></span> Sky</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

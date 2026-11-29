@@ -1,0 +1,739 @@
+/* =========================================================
+   STYLE.CSS — Netflix-style look, shared by all 3 pages
+   TIP: change the colours here and every page updates.
+   ========================================================= */
+
+:root {
+  --red: #4cc9f0;        /* main colour (sky blue) - name kept as --red so nothing else breaks */
+  --purple: #7b61ff;     /* second colour */
+  --bg: #0b1020;         /* page background (midnight navy) */
+  --card: #161d33;       /* card / box background */
+  --text: #e8eefc;
+  --muted: #9aa6c4;      /* grey-blue text */
+  --green: #46d369;      /* the "98% Match" green */
+  --title-font: "Bebas Neue", Impact, sans-serif;
+  --font: "Inter", Arial, sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* ===================== NAVBAR ===================== */
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding: 18px 4%;
+  background: linear-gradient(to bottom, rgba(6, 9, 20, 0.85), transparent);
+  transition: background 0.3s;
+}
+.navbar.solid { background: var(--bg); }   /* added by script.js when you scroll */
+
+/* ---------- infinity heart logo ---------- */
+.logo { display: block; }
+.logo svg { height: 60px; width: auto; display: block; transition: transform 0.3s; }  /* change the height to make the logo bigger/smaller */
+.logo:hover svg { transform: scale(1.08); }
+
+.logo-name {
+  font-family: "Great Vibes", cursive;
+  font-size: 40px;
+  fill: var(--red);
+  /* dark outline so the name "breaks" the line, like the tattoo */
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 8px;
+  stroke-linejoin: round;
+}
+
+.nav-links { display: flex; gap: 22px; }
+.nav-links a { font-size: 0.92rem; color: #e5e5e5; transition: color 0.2s; }
+.nav-links a:hover { color: var(--muted); }
+.nav-links a.active { font-weight: 700; color: #fff; }
+
+.nav-avatar {
+  margin-left: auto;
+  width: 34px; height: 34px;
+  border-radius: 4px;
+  background: var(--red);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700;
+}
+
+/* ===================== 3-LINE MENU (right side of navbar) ===================== */
+.menu-toggle {
+  margin-left: auto;              /* pushes the button to the right */
+  width: 46px;
+  height: 46px;
+  border-radius: 8px;
+  border: 1px solid #26304d;
+  background: rgba(22, 29, 51, 0.8);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  transition: border-color 0.2s;
+}
+.menu-toggle:hover { border-color: var(--red); }
+.menu-toggle span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--text);
+  transition: transform 0.3s, opacity 0.3s;
+}
+/* when open, the 3 lines turn into an X */
+.menu-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-toggle.open span:nth-child(2) { opacity: 0; }
+.menu-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.side-menu {
+  position: absolute;
+  top: calc(100% - 4px);
+  right: 4%;
+  width: 250px;
+  padding: 10px;
+  background: var(--card);
+  border: 1px solid #26304d;
+  border-radius: 12px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+  /* hidden until the button is clicked */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
+}
+.side-menu.open { opacity: 1; visibility: visible; transform: translateY(0); }
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 1.05rem;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+.menu-item:hover { background: rgba(76, 201, 240, 0.1); }
+.menu-item.active { color: var(--red); }
+.menu-item .icon { width: 22px; text-align: center; }
+
+
+/* ===================== BIG BANNER (top of each page) ===================== */
+.billboard {
+  position: relative;
+  min-height: 85vh;
+  display: flex;
+  align-items: center;
+  padding: 110px 4% 140px;   /* top space for the navbar, bottom space for the rows */
+  /* background "picture" made with gradients — swap for a real image:
+     background: url("images/banner.jpg") center / cover; */
+  background:
+    radial-gradient(circle at 75% 40%, rgba(76, 201, 240, 0.35), transparent 55%),
+    radial-gradient(circle at 90% 90%, rgba(123, 97, 255, 0.45), transparent 50%),
+    linear-gradient(135deg, #0e1630, #060914);
+}
+/* dark fade at the bottom so it blends into the rows */
+.billboard::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 160px;
+  background: linear-gradient(to bottom, transparent, var(--bg));
+}
+
+.billboard-content { position: relative; z-index: 1; max-width: 600px; }
+
+.series-tag {
+  font-family: var(--title-font);
+  letter-spacing: 4px;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+.series-tag span { color: var(--red); font-size: 1.5rem; margin-right: 6px; }
+
+.billboard h1 {
+  font-family: var(--title-font);
+  font-size: clamp(3.5rem, 9vw, 7rem);
+  line-height: 0.95;
+  letter-spacing: 2px;
+  margin: 6px 0 14px;
+}
+
+.meta { display: flex; gap: 12px; align-items: center; font-size: 0.95rem; margin-bottom: 14px; flex-wrap: wrap; }
+.match { color: var(--green); font-weight: 700; }
+.age { border: 1px solid var(--muted); padding: 0 6px; font-size: 0.8rem; }
+
+/* small rounded labels under the big title */
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.tags span {
+  font-size: 0.85rem;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(76, 201, 240, 0.5);
+  background: rgba(76, 201, 240, 0.1);
+  color: var(--red);
+}
+
+.billboard p.desc { font-size: 1.1rem; line-height: 1.5; color: #e5e5e5; margin-bottom: 24px; }
+
+.buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 26px;
+  border-radius: 4px;
+  border: none;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.btn:hover { opacity: 0.8; }
+.btn.play { background: var(--red); color: var(--bg); }
+.btn.info { background: rgba(109,109,110,0.7); color: #fff; }
+
+/* ===================== ROWS OF CARDS ===================== */
+.rows { position: relative; z-index: 2; margin-top: -70px; padding-bottom: 60px; }
+
+.row { margin-bottom: 40px; padding-left: 4%; position: relative; }
+.row h2 { font-size: 1.35rem; margin-bottom: 12px; }
+
+.row-track {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding: 20px 4% 20px 0;   /* room for the hover zoom */
+  scrollbar-width: none;     /* hide scrollbar (Firefox) */
+}
+.row-track::-webkit-scrollbar { display: none; }  /* hide scrollbar (Chrome) */
+
+/* left / right arrow buttons (script.js makes them work) */
+.arrow {
+  position: absolute;
+  top: 52px; bottom: 20px;
+  width: 4%;
+  min-width: 36px;
+  border: none;
+  background: rgba(11, 16, 32, 0.7);
+  color: #fff;
+  font-size: 2rem;
+  cursor: pointer;
+  z-index: 5;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.row:hover .arrow { opacity: 1; }
+.arrow.left { left: 0; }
+.arrow.right { right: 0; }
+
+/* ---------- one card (poster) ---------- */
+.card {
+  flex: 0 0 auto;
+  width: 230px;
+  height: 130px;
+  border-radius: 6px;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-end;
+  padding: 12px;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.card:hover {
+  transform: scale(1.12);
+  z-index: 3;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+}
+/* dark fade so the title is readable */
+.card::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.85), transparent 60%);
+}
+.card-title {
+  position: relative;
+  font-family: var(--title-font);
+  font-size: 1.5rem;
+  letter-spacing: 1px;
+  line-height: 1;
+}
+/* tall poster style (used on the What I Watch page) */
+.card.tall { width: 170px; height: 255px; }
+
+/* poster colours — change or add your own.
+   For a real poster: style="background-image:url('images/poster.jpg')" */
+.c1 { background-image: linear-gradient(135deg, #4cc9f0, #0b2a4a); }
+.c2 { background-image: linear-gradient(135deg, #7b61ff, #1a1240); }
+.c3 { background-image: linear-gradient(135deg, #1e3a8a, #081028); }
+.c4 { background-image: linear-gradient(135deg, #3a86ff, #0a1838); }
+.c5 { background-image: linear-gradient(135deg, #9d4edd, #1c0b33); }
+.c6 { background-image: linear-gradient(135deg, #64748b, #0b1020); }
+
+/* the big rank number for "Top 10" rows */
+.rank-card { display: flex; align-items: flex-end; flex: 0 0 auto; }
+.rank {
+  font-family: var(--title-font);
+  font-size: 11rem;
+  line-height: 0.75;
+  color: var(--bg);
+  -webkit-text-stroke: 3px #3a4766;
+  margin-right: -18px;
+}
+
+/* ===================== POPUP (opens when you click a card) ===================== */
+.modal {
+  position: fixed; inset: 0;
+  z-index: 100;
+  background: rgba(0,0,0,0.75);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.modal.open { display: flex; }
+
+.modal-box {
+  background: #121a30;
+  width: 100%;
+  max-width: 620px;
+  border-radius: 8px;
+  overflow: hidden;
+  animation: pop 0.25s ease;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+@keyframes pop { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+.modal-banner {
+  height: 260px;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  padding: 24px;
+  background-size: cover;
+  background-position: center;
+}
+.modal-banner::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to top, #121a30, transparent 70%);
+}
+.modal-banner h3 {
+  position: relative;
+  font-family: var(--title-font);
+  font-size: 3rem;
+  letter-spacing: 1px;
+  line-height: 1;
+}
+.modal-close {
+  position: absolute;
+  top: 14px; right: 14px;
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  border: none;
+  background: #121a30;
+  color: #fff;
+  font-size: 1.3rem;
+  cursor: pointer;
+  z-index: 2;
+}
+.modal-body { padding: 0 24px 28px; }
+.modal-body .meta { margin-top: 6px; }
+.modal-body p { color: #ddd; line-height: 1.6; }
+
+/* ===================== PROFILE PAGE ===================== */
+.section { padding: 0 4% 50px; position: relative; z-index: 2; }
+.section h2 { font-size: 1.5rem; margin-bottom: 18px; }
+
+.details {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 40px;
+  margin-top: -60px;
+}
+.details p { color: #ddd; line-height: 1.7; margin-bottom: 14px; }
+.side-info p { color: var(--muted); font-size: 0.92rem; }
+.side-info span { color: #fff; }
+
+.episode {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 22px;
+  border-bottom: 1px solid #26304d;
+  border-radius: 4px;
+}
+.episode:first-of-type { background: #1a2340; }
+.ep-no { font-size: 1.6rem; color: var(--muted); width: 30px; text-align: center; }
+.ep-thumb {
+  width: 150px; height: 85px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--title-font);
+  font-size: 1.6rem;
+}
+.ep-text h3 { font-size: 1rem; margin-bottom: 6px; }
+.ep-text p { color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+
+.skills { display: flex; flex-wrap: wrap; gap: 10px; }
+.skills span {
+  background: var(--card);
+  border: 1px solid #26304d;
+  padding: 8px 14px;
+  border-radius: 4px;
+  font-size: 0.88rem;
+}
+
+/* ---------- "What I Watch" dropdown in the navbar ---------- */
+.nav-links { align-items: center; }
+.dropdown { position: relative; }
+.caret { font-size: 0.7rem; margin-left: 2px; }
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: -12px;
+  padding-top: 12px;          /* invisible gap so the mouse can move down */
+  display: none;
+  min-width: 170px;
+}
+.dropdown-menu::before {      /* the visible box */
+  content: "";
+  position: absolute;
+  inset: 12px 0 0 0;
+  background: var(--card);
+  border: 1px solid #26304d;
+  border-radius: 8px;
+  z-index: -1;
+}
+.dropdown-menu a {
+  display: block;
+  padding: 10px 16px;
+  white-space: nowrap;
+}
+.dropdown-menu a:hover { background: rgba(76, 201, 240, 0.1); color: var(--red); }
+.dropdown-menu a.active { color: var(--red); }
+
+/* show the menu when you hover or tap "What I Watch" */
+.dropdown:hover .dropdown-menu,
+.dropdown:focus-within .dropdown-menu { display: block; }
+
+/* ---------- Movies / Web Series tabs inside "What I Watch" ---------- */
+.watch-tabs {
+  display: inline-flex;
+  gap: 6px;
+  padding: 5px;
+  margin: 6px 0 18px;
+  background: var(--card);
+  border: 1px solid #26304d;
+  border-radius: 999px;
+}
+.watch-tabs a {
+  padding: 9px 22px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-weight: 500;
+  transition: all 0.2s;
+}
+.watch-tabs a:hover { color: var(--text); }
+.watch-tabs a.active { background: var(--red); color: var(--bg); font-weight: 700; }
+
+/* ===================== MOVIES / WEB SERIES GRID PAGES ===================== */
+.page-head {
+  padding: 120px 4% 30px;
+  background:
+    radial-gradient(circle at 85% 0%, rgba(76, 201, 240, 0.25), transparent 50%),
+    radial-gradient(circle at 10% 100%, rgba(123, 97, 255, 0.2), transparent 50%);
+}
+.page-head h1 {
+  font-family: var(--title-font);
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  letter-spacing: 2px;
+  line-height: 1;
+  margin: 6px 0 10px;
+}
+.page-head .desc { color: var(--muted); max-width: 560px; line-height: 1.6; margin-bottom: 24px; }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid #26304d;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.chip:hover { color: var(--text); border-color: var(--muted); }
+.chip.active { background: var(--red); border-color: var(--red); color: var(--bg); font-weight: 700; }
+
+.grid {
+  scroll-margin-top: 90px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 26px 18px;
+  padding: 20px 4% 40px;
+}
+
+.pc { cursor: pointer; }
+.pc.hide { display: none; }   /* used by the genre buttons */
+
+.pc .poster {
+  position: relative;
+  aspect-ratio: 2 / 3;          /* poster shape */
+  border-radius: 8px;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: flex-end;
+  padding: 12px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+/* (no dark shade on posters: real posters already show their own name) */
+.pc:hover .poster {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.6), 0 0 0 2px var(--red);
+}
+.poster-title {
+  position: relative;
+  font-family: var(--title-font);
+  font-size: 1.6rem;
+  line-height: 1;
+  letter-spacing: 1px;
+}
+.rate {
+  position: absolute;
+  top: 10px; left: 10px;
+  z-index: 1;
+  background: rgba(11, 16, 32, 0.85);
+  color: var(--red);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+.pc h3 { font-size: 0.95rem; margin-top: 10px; }
+.pc p { color: var(--muted); font-size: 0.82rem; margin-top: 2px; }
+
+/* ---------- page numbers (1 2 3 ... Next) ---------- */
+.pagination {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 4% 60px;
+}
+.pagination button,
+.pagination span {
+  min-width: 46px;
+  height: 46px;
+  padding: 0 14px;
+  border-radius: 6px;
+  border: 1px solid #26304d;
+  background: var(--card);
+  color: var(--text);
+  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.pagination button { cursor: pointer; transition: all 0.2s; }
+.pagination button:hover:not(:disabled):not(.active) { border-color: var(--red); color: var(--red); }
+.pagination button.active { background: var(--red); border-color: var(--red); color: var(--bg); font-weight: 700; }
+.pagination button:disabled { opacity: 0.35; cursor: default; }
+.pagination span { border: none; background: none; color: var(--muted); }
+
+.empty { display: none; text-align: center; color: var(--muted); padding: 40px 4%; }
+.empty.show { display: block; }
+
+@media (max-width: 700px) {
+  .grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 20px 12px; }
+  .page-head { padding-top: 100px; }
+  .poster-title { font-size: 1.2rem; }
+  .nav-links a { font-size: 0.75rem; }
+}
+
+/* ===================== PROJECTS PAGE (simple cards) ===================== */
+.proj-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 18px;
+  padding: 10px 4% 60px;
+}
+.proj {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px;
+  background: var(--card);
+  border: 1px solid #26304d;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.25s, border-color 0.25s;
+}
+.proj:hover { transform: translateY(-4px); border-color: var(--red); }
+
+.proj-icon {
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  background: #f4f7ff;
+  color: #1e3a8a;             /* icon colour */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.proj-icon svg { width: 34px; height: 34px; }
+.proj:nth-child(even) .proj-icon { color: #7b61ff; }
+
+.proj h3 { font-size: 1.05rem; margin-bottom: 4px; }
+.proj p { color: var(--muted); font-size: 0.9rem; }
+.proj-details { display: none; }   /* only shown inside the popup */
+
+/* bullet points inside the popup */
+#modalInfo ul { padding-left: 20px; color: #ddd; line-height: 1.7; }
+#modalInfo li { margin-bottom: 6px; }
+
+@media (max-width: 700px) {
+  .proj-grid { grid-template-columns: 1fr; }
+}
+
+/* ===================== PROFILE PAGE: ABOUT ME ===================== */
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 50px;
+  align-items: start;
+  padding: 120px 4% 50px;
+  background:
+    radial-gradient(circle at 85% 0%, rgba(76, 201, 240, 0.2), transparent 50%),
+    radial-gradient(circle at 0% 100%, rgba(123, 97, 255, 0.15), transparent 50%);
+}
+.about h1 {
+  font-family: var(--title-font);
+  font-size: clamp(3rem, 7vw, 5rem);
+  letter-spacing: 2px;
+  line-height: 1;
+  margin: 6px 0 22px;
+}
+.about-text p {
+  color: #c9d2e6;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  margin-bottom: 18px;
+  max-width: 680px;
+}
+.about-text strong { color: var(--text); }
+.text-link { color: var(--red); font-weight: 500; }
+.text-link:hover { text-decoration: underline; }
+
+/* empty photo frame (replace with your picture later) */
+.photo {
+  width: 85%;
+  margin: 0 auto;               /* centre the circle */
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;           /* makes it a circle */
+  object-fit: cover;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--card);
+  border: 2px dashed #34406a;
+  color: var(--muted);
+}
+.photo svg { width: 70px; height: 70px; }
+img.photo { display: block; border: 3px solid var(--red); }   /* thin sky-blue ring around your photo */
+
+.resume-btns { display: flex; gap: 10px; margin-top: 12px; }
+.resume-view,
+.resume-download {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 50px;
+  border-radius: 10px;
+  border: 1px solid #26304d;
+  background: var(--card);
+  font-weight: 700;
+  transition: border-color 0.2s, color 0.2s;
+}
+.resume-view { flex: 1; }
+.resume-download { width: 60px; color: var(--red); }
+.resume-download svg { width: 22px; height: 22px; }
+.resume-view:hover,
+.resume-download:hover { border-color: var(--red); color: var(--red); }
+
+.contact-row { display: flex; flex-wrap: wrap; gap: 12px; }
+.contact-btn {
+  padding: 12px 18px;
+  border-radius: 10px;
+  border: 1px solid #26304d;
+  background: var(--card);
+  transition: border-color 0.2s, color 0.2s;
+}
+.contact-btn:hover { border-color: var(--red); color: var(--red); }
+
+@media (max-width: 800px) {
+  .about { grid-template-columns: 1fr; padding-top: 100px; gap: 30px; }
+  .about-side { max-width: 360px; }
+}
+
+/* ===================== FOOTER ===================== */
+.footer {
+  padding: 40px 4%;
+  color: #757575;
+  font-size: 0.85rem;
+  text-align: center;
+}
+.footer a { color: var(--muted); margin: 0 8px; }
+.footer a:hover { text-decoration: underline; }
+
+/* ===================== PHONES (smaller than 700px) ===================== */
+@media (max-width: 700px) {
+  .navbar { gap: 16px; padding: 14px 4%; }
+  .logo svg { height: 40px; }
+  .nav-links { gap: 12px; }
+  .nav-links a { font-size: 0.8rem; }
+  .nav-avatar { display: none; }
+
+  .billboard { min-height: 75vh; align-items: flex-end; padding: 100px 4% 110px; }
+  .billboard p.desc { font-size: 0.95rem; }
+
+  .card { width: 170px; height: 96px; }
+  .card.tall { width: 120px; height: 180px; }
+  .card-title { font-size: 1.15rem; }
+  .rank { font-size: 7rem; }
+  .arrow { display: none; }
+
+  .details { grid-template-columns: 1fr; margin-top: -40px; }
+  .episode { gap: 12px; padding: 14px 0; }
+  .ep-thumb { width: 90px; height: 60px; font-size: 1.1rem; }
+  .ep-no { display: none; }
+}

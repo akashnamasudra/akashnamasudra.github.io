@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sky | My Profile</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Great+Vibes&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <header class="navbar">
+    <a href="index.html" class="logo" aria-label="Sky home">
+      <!-- Infinity heart logo -->
+      <svg viewBox="0 0 240 120">
+        <!-- infinity line -->
+        <path d="M120 64 C140 34 214 34 214 64 C214 94 140 94 120 64 C100 34 26 34 26 64 C26 94 100 94 120 64"
+              fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+        <!-- heart in the middle -->
+        <path d="M120 62 C104 50 106 34 116 36 C119 37 120 40 120 42 C120 40 121 37 124 36 C134 34 136 50 120 62Z"
+              fill="none" stroke="#4cc9f0" stroke-width="3" stroke-linejoin="round"/>
+        <!-- your name: change "Sky" here if you want -->
+        <text class="logo-name" x="168" y="94" text-anchor="middle">Sky</text>
+      </svg>
+    </a>
+    <!-- ===== 3-line menu button (right side) ===== -->
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <!-- ===== the menu that opens when you click the 3 lines ===== -->
+    <nav class="side-menu" id="sideMenu">
+      <a href="index.html" class="menu-item">
+        <span class="icon">🏠</span> Home
+      </a>
+      <a href="profile.html" class="menu-item active">
+        <span class="icon">👤</span> My Profile
+      </a>
+      <a href="projects.html" class="menu-item">
+        <span class="icon">🚀</span> Projects
+      </a>
+    </nav>
+  </header>
+
+
+  <!-- ===================== ABOUT ME ===================== -->
+  <section class="about">
+
+    <!-- left side: your story -->
+    <div class="about-text">
+      <p class="series-tag">ABOUT ME</p>
+      <h1>Hello there! 👋</h1>
+
+      <p>
+        I'm <strong>Akash Namasudra</strong>, from <strong>Assam</strong>, the land of tea gardens, green hills and wide rivers.
+        I did my schooling at <strong>Jawahar Navodaya Vidyalaya (JNV)</strong>, where I built
+        my foundation in studies and my curiosity for how things work.
+      </p>
+      <p>
+        I have completed my <strong>B.Tech in Aerospace Engineering</strong> from the
+        <strong>Indian Institute of Space Science and Technology (IIST), Thiruvananthapuram</strong>.
+        In the summer of 2025 I interned at <strong>ISRO's Vikram Sarabhai Space Centre</strong>,
+        working on the dynamic and transient analysis of a launch vehicle.
+      </p>
+      <p>
+        Away from simulations, you'll usually find me playing <strong>football</strong>,
+        and <strong>cricket</strong> now and then. I also like to read, mostly
+        <strong>sci-fi</strong> and <strong>story-based books</strong>. And I keep a list of the
+        movies and web series I love on my <a href="index.html" class="text-link">Off the Launchpad ↗</a> page.
+      </p>
+      <p>
+        I speak English, Hindi, Bengali and Assamese.
+      </p>
+    </div>
+
+    <!-- right side: your photo -->
+    <div class="about-side">
+      <!--
+        YOUR PHOTO: it is in the "images" folder as me.jpg.
+        To change it, replace that file (keep the same name) or change src="..." below.
+      -->
+      <img class="photo" src="images/me.jpg" alt="Akash Namasudra">
+    </div>
+  </section>
+
+
+  <!-- ===================== MY JOURNEY ===================== -->
+  <section class="section">
+    <h2>My Journey</h2>
+
+    <div class="episode">
+      <div class="ep-thumb c2">JNV</div>
+      <div class="ep-text">
+        <h3>Schooling — Jawahar Navodaya Vidyalaya</h3>
+        <p>Where it all started: my school years in Assam.</p>
+      </div>
+    </div>
+
+    <div class="episode">
+      <div class="ep-thumb c3">IIST</div>
+      <div class="ep-text">
+        <h3>B.Tech Aerospace Engineering — IIST, Thiruvananthapuram</h3>
+        <p>Nov 2022 – May 2026 · Completed · Structures, FEM and vibro-acoustics.</p>
+      </div>
+    </div>
+
+    <div class="episode">
+      <div class="ep-thumb c5">FEST</div>
+      <div class="ep-text">
+        <h3>Events Organizer — Conscientia, Tech Fest of IIST</h3>
+        <p>Apr – Oct 2024 · Ran Amphibot, a robotics competition with 100+ participants.
+           Also won Panchmantra at Conscientia 2024 (team maths event).</p>
+      </div>
+    </div>
+
+    <div class="episode">
+      <div class="ep-thumb c1">VSSC</div>
+      <div class="ep-text">
+        <h3>ISRO Intern — Vikram Sarabhai Space Centre</h3>
+        <p>June – July 2025 · Dynamic characterization and transient analysis of a launch vehicle
+           in MSC Nastran and Patran.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================== SOFTWARE SKILLS ===================== -->
+  <section class="section">
+    <h2>Software Skills</h2>
+    <div class="skills">
+      <span>ANSYS</span>
+      <span>MSC Nastran / Patran</span>
+      <span>ABAQUS</span>
+      <span>OpenVSP</span>
+      <span>SolidWorks</span>
+      <span>CATIA</span>
+      <span>Autodesk Inventor</span>
+      <span>AutoCAD</span>
+    </div>
+  </section>
+
+
+  <!-- ===================== PROGRAMMING LANGUAGES ===================== -->
+  <section class="section">
+    <h2>Programming Languages</h2>
+    <div class="skills">
+      <span>Python</span>
+      <span>MATLAB</span>
+      <span>HTML</span>
+      <span>CSS</span>
+      <span>JavaScript</span>
+    </div>
+  </section>
+
+
+  <!-- ===================== CONTACT ===================== -->
+  <section class="section">
+    <h2>Get in Touch</h2>
+    <div class="contact-row">
+      <a href="mailto:akashnamasudra58@gmail.com" class="contact-btn">✉ akashnamasudra58@gmail.com</a>
+      <a href="https://www.linkedin.com/in/akash-namasudra-985472201" target="_blank" class="contact-btn">in LinkedIn</a>
+    </div>
+  </section>
+
+
+  <footer class="footer">
+    <p>
+      <a href="index.html">Home</a>
+      <a href="profile.html">My Profile</a>
+      <a href="projects.html">Projects</a>
+    </p>
+    <p style="margin-top:12px">© <span id="year"></span> Sky</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

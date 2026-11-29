@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sky | Projects</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Great+Vibes&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <header class="navbar">
+    <a href="index.html" class="logo" aria-label="Sky home">
+      <!-- Infinity heart logo -->
+      <svg viewBox="0 0 240 120">
+        <!-- infinity line -->
+        <path d="M120 64 C140 34 214 34 214 64 C214 94 140 94 120 64 C100 34 26 34 26 64 C26 94 100 94 120 64"
+              fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+        <!-- heart in the middle -->
+        <path d="M120 62 C104 50 106 34 116 36 C119 37 120 40 120 42 C120 40 121 37 124 36 C134 34 136 50 120 62Z"
+              fill="none" stroke="#4cc9f0" stroke-width="3" stroke-linejoin="round"/>
+        <!-- your name: change "Sky" here if you want -->
+        <text class="logo-name" x="168" y="94" text-anchor="middle">Sky</text>
+      </svg>
+    </a>
+    <!-- ===== 3-line menu button (right side) ===== -->
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <!-- ===== the menu that opens when you click the 3 lines ===== -->
+    <nav class="side-menu" id="sideMenu">
+      <a href="index.html" class="menu-item">
+        <span class="icon">🏠</span> Home
+      </a>
+      <a href="profile.html" class="menu-item">
+        <span class="icon">👤</span> My Profile
+      </a>
+      <a href="projects.html" class="menu-item active">
+        <span class="icon">🚀</span> Projects
+      </a>
+    </nav>
+  </header>
+
+
+  <!-- ===== PAGE TITLE ===== -->
+  <section class="page-head">
+    <h1>Projects</h1>
+    <p class="desc">
+      Work in structural analysis, FEM and vibro-acoustics, from launch vehicle
+      dynamics at ISRO to musical instruments. Click a project for details.
+    </p>
+  </section>
+
+
+  <!-- ===== PROJECT CARDS =====
+       HOW TO ADD ONE: copy a whole <article class="proj"> ... </article> block,
+       change the name, the small line under it, and the points in <ul class="proj-details">.
+  -->
+  <main class="proj-grid">
+
+    <article class="proj" data-title="ISRO Internship · VSSC" data-meta="Launch Vehicle Dynamics">
+      <div class="proj-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 2 4.5 5.5 4 10l-2.5 2.5h-3L8 13c-.5-4.5 1-8 4-10z"/><circle cx="12" cy="9" r="1.6"/><path d="M8 13l-2.5 2.5L7 18l2-1.5M16 13l2.5 2.5L17 18l-2-1.5M10.5 18.5L12 21l1.5-2.5"/></svg>
+      </div>
+      <div>
+        <h3>ISRO Internship · VSSC</h3>
+        <p>Summer Internship · June – July 2025</p>
+      </div>
+      <!-- details shown in the popup when you click the card -->
+      <ul class="proj-details">
+            <li>Internship at Vikram Sarabhai Space Centre (VSSC), on dynamic characterization and transient analysis of a launch vehicle.</li>
+            <li>Built and validated finite element models for launch vehicle simulations in MSC Nastran and Patran.</li>
+            <li>Studied vibration behaviour, natural frequencies and structural response under dynamic flight conditions.</li>
+            <li>Hands-on work in simulation workflows, modal analysis and transient response evaluation.</li>
+      </ul>
+    </article>
+    <article class="proj" data-title="Vibro-Acoustic Study of an Ektara" data-meta="Final Year Project">
+      <div class="proj-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="17" r="2.5"/><circle cx="17" cy="15" r="2.5"/><path d="M9.5 17V6l10-2v11"/><path d="M9.5 9.5l10-2"/></svg>
+      </div>
+      <div>
+        <h3>Vibro-Acoustic Study of an Ektara</h3>
+        <p>Final Year Project · Jan – May 2026</p>
+      </div>
+      <!-- details shown in the popup when you click the card -->
+      <ul class="proj-details">
+            <li>Modal analysis in ANSYS APDL to study the vibration characteristics of a traditional Ektara.</li>
+            <li>Membrane modelled with SHELL181 elements to capture tension and large-deflection behaviour.</li>
+            <li>Simulated membrane, string and wooden-frame configurations to extract natural frequencies and mode shapes.</li>
+            <li>Investigated the coupled vibro-acoustic response of the instrument.</li>
+      </ul>
+    </article>
+    <article class="proj" data-title="3D Wing Structural Analysis" data-meta="ANSYS Workbench">
+      <div class="proj-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15.5v-1.8L13.5 9V4.5a1.5 1.5 0 0 0-3 0V9L3 13.7v1.8l7.5-2.3v4.5l-2 1.5V21l3.5-1 3.5 1v-1.8l-2-1.5v-4.5z"/></svg>
+      </div>
+      <div>
+        <h3>3D Wing Structural Analysis</h3>
+        <p>Airbus A320-inspired wing · ANSYS</p>
+      </div>
+      <!-- details shown in the popup when you click the card -->
+      <ul class="proj-details">
+            <li>3D CAD modelling and structural analysis of an Airbus A320-inspired wing in ANSYS Workbench.</li>
+            <li>Static structural and modal analysis to evaluate stress, deformation and vibration characteristics.</li>
+            <li>Identified natural frequencies and critical torsional modes relevant to dynamic stability and flutter.</li>
+            <li>Optimised the structure with spars and stringers to reduce stress and deformation.</li>
+      </ul>
+    </article>
+    <article class="proj" data-title="FE Analysis of a Hexagonal Plate" data-meta="MATLAB · ABAQUS">
+      <div class="proj-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5z"/><path d="M12 7.5l4 2.3v4.4l-4 2.3-4-2.3V9.8z"/></svg>
+      </div>
+      <div>
+        <h3>FE Analysis of a Hexagonal Plate</h3>
+        <p>Custom MATLAB FEA solver · ABAQUS</p>
+      </div>
+      <!-- details shown in the popup when you click the card -->
+      <ul class="proj-details">
+            <li>FEM analysis of a hexagonal steel plate under tensile loading.</li>
+            <li>Built a 2D plane-stress model in ABAQUS.</li>
+            <li>Developed a MATLAB FEA solver using sparse matrix assembly and Gauss quadrature.</li>
+            <li>Validated stress and displacement results against ABAQUS.</li>
+      </ul>
+    </article>
+    <article class="proj" data-title="Expansion Muffler Design" data-meta="ANSYS · Acoustics">
+      <div class="proj-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+      </div>
+      <div>
+        <h3>Expansion Muffler Design</h3>
+        <p>Acoustic design · ANSYS</p>
+      </div>
+      <!-- details shown in the popup when you click the card -->
+      <ul class="proj-details">
+            <li>Designed a double expansion chamber muffler in ANSYS.</li>
+            <li>Analysed its sound attenuation performance.</li>
+      </ul>
+    </article>
+    <article class="proj" data-title="Acoustics of a Wooden Flute" data-meta="ANSYS · Acoustics">
+      <div class="proj-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17.5L17.5 3l3.5 3.5L6.5 21z"/><circle cx="9" cy="15" r=".9"/><circle cx="11.5" cy="12.5" r=".9"/><circle cx="14" cy="10" r=".9"/></svg>
+      </div>
+      <div>
+        <h3>Acoustics of a Wooden Flute</h3>
+        <p>Resonance study · ANSYS</p>
+      </div>
+      <!-- details shown in the popup when you click the card -->
+      <ul class="proj-details">
+            <li>Analysed the effect of tone-hole configurations on fundamental frequencies.</li>
+            <li>Built a 3D ANSYS model to simulate resonant behaviour for different fingering patterns.</li>
+            <li>Validated results with experimental data, in strong agreement with theory.</li>
+      </ul>
+    </article>
+
+  </main>
+
+
+  <!-- ===== POPUP ===== -->
+  <div class="modal" id="modal">
+    <div class="modal-box">
+      <div class="modal-banner" id="modalBanner">
+        <button class="modal-close" id="modalClose">✕</button>
+        <h3 id="modalTitle"></h3>
+      </div>
+      <div class="modal-body">
+        <div class="meta"><span class="match">Project</span><span id="modalMeta"></span></div>
+        <div id="modalInfo"></div>
+      </div>
+    </div>
+  </div>
+
+
+  <footer class="footer">
+    <p>
+      <a href="index.html">Home</a>
+      <a href="profile.html">My Profile</a>
+      <a href="projects.html">Projects</a>
+    </p>
+    <p style="margin-top:12px">© <span id="year"></span> Sky</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
