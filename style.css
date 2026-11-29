@@ -702,7 +702,8 @@ img.photo { display: block; border: 3px solid var(--red); }   /* thin sky-blue r
 
 @media (max-width: 800px) {
   .about { grid-template-columns: 1fr; padding-top: 100px; gap: 30px; }
-  .about-side { max-width: 360px; }
+  /* on phones: photo first, centred, then the text */
+  .about-side { order: -1; width: 100%; max-width: 260px; margin: 0 auto; }
 }
 
 /* ===================== FOOTER ===================== */
